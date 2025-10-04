@@ -1,0 +1,19 @@
+.blog-container {
+  padding: 6rem 2rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #333;
+}
+
+.blog-container h1 {
+  font-size: 2.5rem;
+  color: #00A35C;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.blog-container p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+}

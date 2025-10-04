@@ -1,0 +1,408 @@
+.webcam-page-container {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  padding: 2rem;
+}
+
+.webcam-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.webcam-header {
+  text-align: center;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.webcam-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.title-icon {
+  font-size: 3rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.webcam-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.webcam-feed-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  background: white;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.webcam-feed-wrapper video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-xl);
+}
+
+/* Detection Overlay */
+.detection-overlay {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  animation: slideIn 0.3s ease-out;
+}
+
+.detection-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--light-green);
+  transition: var(--transition);
+}
+
+.detection-badge:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-xl);
+}
+
+.detection-icon {
+  font-size: 2.5rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.detection-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detection-type {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--dark-green);
+  text-transform: capitalize;
+}
+
+.detection-confidence {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Reward Pop-up */
+.reward-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  animation: rewardAppear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes rewardAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.reward-content {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 2rem 3rem;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.4);
+  text-align: center;
+  color: white;
+}
+
+.reward-icon {
+  font-size: 4rem;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.reward-text h3 {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.5rem;
+  font-weight: 700;
+}
+
+.reward-tokens {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.token-symbol {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 1.25rem;
+}
+
+.reward-message {
+  font-size: 1rem;
+  margin: 0.5rem 0 0;
+  opacity: 0.9;
+}
+
+/* Webcam Stats */
+.webcam-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  animation: fadeIn 1s ease-out;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+  border-color: var(--light-green);
+}
+
+.stat-icon {
+  font-size: 3rem;
+  background: var(--gradient-light);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  min-height: 70px;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark-green);
+}
+
+/* Webcam Tips */
+.webcam-tips {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 1.2s ease-out;
+}
+
+.tips-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.tips-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.tips-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--gradient-light);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  color: var(--dark-green);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.tips-list li::before {
+  content: '✓';
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  flex-shrink: 0;
+}
+
+.tips-list li:hover {
+  transform: translateX(8px);
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.tips-list li:hover::before {
+  color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .webcam-page-container {
+    padding: 1rem;
+    min-height: calc(100vh - 60px);
+  }
+
+  .webcam-content {
+    gap: 1.5rem;
+  }
+
+  .webcam-title {
+    font-size: 2rem;
+  }
+
+  .title-icon {
+    font-size: 2.5rem;
+  }
+
+  .webcam-subtitle {
+    font-size: 1rem;
+  }
+
+  .detection-overlay {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .detection-badge {
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .detection-icon {
+    font-size: 2rem;
+  }
+
+  .detection-type {
+    font-size: 1rem;
+  }
+
+  .reward-content {
+    padding: 1.5rem 2rem;
+  }
+
+  .reward-icon {
+    font-size: 3rem;
+  }
+
+  .reward-tokens {
+    font-size: 1.5rem;
+  }
+
+  .webcam-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    padding: 1.25rem;
+  }
+
+  .stat-icon {
+    font-size: 2.5rem;
+    min-width: 60px;
+    min-height: 60px;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .webcam-tips {
+    padding: 1.5rem;
+  }
+
+  .tips-list {
+    grid-template-columns: 1fr;
+  }
+
+  .tips-list li {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .webcam-title {
+    font-size: 1.75rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .detection-overlay {
+    position: static;
+    margin-bottom: 1rem;
+  }
+
+  .detection-badge {
+    justify-content: center;
+  }
+
+  .reward-content {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .tips-title {
+    font-size: 1.25rem;
+  }
+}

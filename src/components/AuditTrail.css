@@ -1,0 +1,68 @@
+.audit-trail-container {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.audit-trail-container h3 {
+  font-size: 1.5rem;
+  color: #00A35C;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.audit-trail-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.audit-card {
+  background-color: #f4f7f6;
+  border-radius: 10px;
+  padding: 1rem;
+  border-left: 5px solid #00A35C;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.item-type {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.timestamp {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.card-body .weight,
+.card-body .transaction-hash {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.hash {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.card-footer {
+  text-align: right;
+  margin-top: 1rem;
+}
+
+.status-verified {
+  color: #00A35C;
+  font-weight: bold;
+}

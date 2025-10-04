@@ -1,0 +1,52 @@
+.eco-token-balance-container {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.eco-token-balance-container h3 {
+  font-size: 1.5rem;
+  color: #00A35C;
+  margin-bottom: 1.5rem;
+}
+
+.token-balance-display {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #00A35C;
+}
+
+.token-symbol {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.token-notification {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 8px;
+  animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
